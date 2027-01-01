@@ -1,0 +1,81 @@
+name: Render Tactical Map Short
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system packages (ffmpeg & serif fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu fonts-liberation fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium browser
+        run: |
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Generate war & documentary SFX
+        run: python generate_war_sfx.py
+
+      - name: Generate Gemini TTS (Charon) voiceover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tts_voiceover.py
+
+      - name: Render 1080x1920 30fps tactical map Short
+        run: python render_map_short.py --fps 30
+
+      - name: Export preview keyframes
+        run: python render_map_short.py --preview-only
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tactical-map-short-mp4
+          path: |
+            output/final_map_short.mp4
+            output/timings.json
+            output/previews/
+
+      - name: Publish to GitHub Release (latest-map-short)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="latest-map-short"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          NOTES="Automated 9:16 Tactical Map Battle Short rendered from commit \`${SHORT_SHA}\` using Gemini TTS (\`Charon\`) + Playwright + FFmpeg."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" output/final_map_short.mp4 --clobber
+            gh release edit "$TAG" --title "Latest Tactical Map Short (Panipat 1526)" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" output/final_map_short.mp4 \
+              --title "Latest Tactical Map Short (Panipat 1526)" \
+              --notes "$NOTES" \
+              --latest
+          fi

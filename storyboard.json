@@ -1,0 +1,383 @@
+{
+  "title": "1526 First Battle of Panipat",
+  "subtitle": "Babur vs Ibrahim Lodi • 12,000 vs 1 Lakh",
+  "episode_tag": "BATTLE DOSSIER • 1526",
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon"
+  },
+  "map_config": {
+    "title": "PANIPAT CORRIDOR • APRIL 1526",
+    "width": 1080,
+    "height": 1920,
+    "region": "panipat",
+    "river_points": [
+      [760, 120],
+      [710, 340],
+      [685, 580],
+      [675, 810],
+      [690, 1020],
+      [720, 1210],
+      [765, 1390],
+      [835, 1590],
+      [910, 1820]
+    ],
+    "river_label": {
+      "text": "YAMUNA RIVER",
+      "x": 738,
+      "y": 695,
+      "rotate": 84
+    },
+    "roads": [
+      [[270, 270], [385, 420], [430, 540], [455, 650], [470, 840], [505, 1075], [565, 1235], [715, 1425]]
+    ],
+    "region_labels": [
+      {"text": "SHIVALIK HILLS", "x": 810, "y": 290, "size": 23, "spacing": 5, "rotate": -28, "color": "rgba(244,229,193,0.34)"},
+      {"text": "PUNJAB", "x": 245, "y": 445, "size": 28, "spacing": 8, "color": "rgba(244,229,193,0.30)"},
+      {"text": "DOAB", "x": 875, "y": 1010, "size": 28, "spacing": 8, "color": "rgba(244,229,193,0.30)"},
+      {"text": "ARAVALLI", "x": 265, "y": 1335, "size": 22, "spacing": 6, "rotate": -34, "color": "rgba(244,229,193,0.28)"}
+    ],
+    "cities": [
+      {"id": "ambala", "name": "AMBALA", "x": 385, "y": 385, "icon": "dot", "label_side": "left", "major": false},
+      {"id": "kurukshetra", "name": "KURUKSHETRA", "x": 425, "y": 505, "icon": "dot", "label_side": "left", "major": false},
+      {"id": "karnal", "name": "KARNAL", "x": 452, "y": 620, "icon": "dot", "label_side": "left", "major": false},
+      {"id": "panipat", "name": "PANIPAT", "x": 468, "y": 840, "icon": "fort", "label_side": "left", "major": true},
+      {"id": "sonipat", "name": "SONIPAT", "x": 505, "y": 1095, "icon": "dot", "label_side": "left", "major": false},
+      {"id": "delhi", "name": "DELHI", "x": 565, "y": 1245, "icon": "capital", "label_side": "left", "major": true},
+      {"id": "agra", "name": "AGRA", "x": 755, "y": 1445, "icon": "dot", "label_side": "right", "major": false}
+    ],
+    "commanders": {
+      "babur": {
+        "name": "Babur",
+        "title": "Timurid-Mughal King",
+        "portrait": "assets/images/babur_portrait.jpg",
+        "color": "#e03e36",
+        "ring": "#f5b041",
+        "troops": "12,000"
+      },
+      "lodi": {
+        "name": "Ibrahim Lodi",
+        "title": "Sultan of Delhi",
+        "portrait": "assets/images/ibrahim_lodi_portrait.jpg",
+        "color": "#16a085",
+        "ring": "#66f0d0",
+        "troops": "1,00,000"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1_hook",
+      "layout": "tactical_map",
+      "badge": "21 APRIL 1526",
+      "narration": "Sirf baarah hazaar sipahi... <short pause> aur samne ek lakh ki fauj! Phir bhi kuch ghanton mein Delhi Sultanat khatam!",
+      "tts_style": "Urgent, booming historical documentary narrator, dramatic suspenseful pace, deep gravitas",
+      "caption": "Sirf *12,000 sipahi* vs !!1,00,000 ki fauj!! — phir bhi Delhi gir gayi!",
+      "caption_sub": "FIRST BATTLE OF PANIPAT • HOOK",
+      "duration_hint": 5.5,
+      "min_duration": 5.0,
+      "sfx": [
+        {"name": "drum_hit", "at": 0.02, "gain_db": -1.5},
+        {"name": "map_whoosh", "at": 0.30, "gain_db": -6.0},
+        {"name": "clash", "at": 3.4, "gain_db": -6.5}
+      ],
+      "flash_at": [0.02, 3.4],
+      "camera": {
+        "from": {"x": 540, "y": 890, "zoom": 0.94},
+        "to": {"x": 520, "y": 870, "zoom": 1.42}
+      },
+      "map_state": {
+        "positions": {"babur": [555, 725], "lodi": [555, 1005]},
+        "zones": [
+          {"x": 555, "y": 858, "r": 74, "fill": "rgba(224,62,54,0.16)", "stroke": "#f5b041", "delay": 0.12}
+        ],
+        "arrows": [
+          {"points": [[555, 775], [555, 835]], "color": "#e03e36", "width": 10, "delay": 0.16, "span": 0.45},
+          {"points": [[555, 945], [555, 882]], "color": "#1abc9c", "width": 13, "delay": 0.22, "span": 0.45}
+        ],
+        "frontline": {"points": [[475, 858], [555, 852], [655, 862]], "color": "#f5b041"},
+        "cannons": [],
+        "flags": [],
+        "labels": [
+          {"text": "PANIPAT CLASH", "x": 625, "y": 858, "color": "#f5b041", "delay": 0.42}
+        ]
+      }
+    },
+    {
+      "id": "s2_clash_odds",
+      "layout": "clash_card",
+      "badge": "THE ODDS",
+      "narration": "Babur ke paas sirf baarah hazaar ghudsawar aur naye bronze cannons. Samne Ibrahim Lodi... ek lakh sainik aur hazaar war elephants!",
+      "tts_style": "Measured, tense geopolitical storyteller, building disbelief and massive scale contrast",
+      "caption": "*Babur (12K)* ke samne !!Lodi ki 1 Lakh fauj!! aur 1,000 haathi!",
+      "caption_sub": "FORCES COMPARED • APRIL 1526",
+      "duration_hint": 6.8,
+      "sfx": [
+        {"name": "drum_hit", "at": 0.05, "gain_db": -3.5},
+        {"name": "clash", "at": 0.35, "gain_db": -8.0}
+      ],
+      "left": {
+        "name": "BABUR",
+        "role": "TIMURID-MUGHAL • KABUL",
+        "portrait": "assets/images/babur_portrait.jpg",
+        "stat": "12,000",
+        "detail": "Horse Archers • Ottoman Cannons • Matchlocks",
+        "bar": 18
+      },
+      "right": {
+        "name": "IBRAHIM LODI",
+        "role": "DELHI SULTANATE",
+        "portrait": "assets/images/ibrahim_lodi_portrait.jpg",
+        "stat": "1,00,000",
+        "detail": "Heavy Cavalry • Infantry • ~1,000 War Elephants",
+        "bar": 96
+      }
+    },
+    {
+      "id": "s3_terrain_trap",
+      "layout": "tactical_map",
+      "badge": "GROUND SETUP",
+      "narration": "Babur ne apna right flank Panipat shahar se joda... aur left flank Yamuna nadi aur gaddhon se lock kar diya.",
+      "tts_style": "Focused, sharp military strategist explaining brilliant battlefield geography",
+      "caption": "Babur ne *Panipat* aur *Yamuna* ke beech apna *kill-box* banaya!",
+      "caption_sub": "GEOGRAPHY & ANCHORED FLANKS",
+      "duration_hint": 6.4,
+      "sfx": [
+        {"name": "map_whoosh", "at": 0.04, "gain_db": -5.0},
+        {"name": "drum_hit", "at": 3.4, "gain_db": -5.5}
+      ],
+      "camera": {
+        "from": {"x": 520, "y": 870, "zoom": 1.32},
+        "to": {"x": 545, "y": 875, "zoom": 1.54}
+      },
+      "map_state": {
+        "positions": {"babur": [558, 725], "lodi": [558, 1020]},
+        "barricade": {
+          "points": [[475, 842], [520, 836], [575, 836], [625, 842]]
+        },
+        "frontline": {"points": [[472, 855], [555, 850], [662, 858]], "color": "#f5b041"},
+        "zones": [
+          {"x": 468, "y": 840, "r": 32, "fill": "rgba(245,176,65,0.22)", "stroke": "#f5b041", "delay": 0.14},
+          {"x": 665, "y": 848, "r": 34, "fill": "rgba(74,163,201,0.28)", "stroke": "#66d1f5", "delay": 0.36}
+        ],
+        "arrows": [
+          {"points": [[558, 962], [558, 895]], "color": "#1abc9c", "width": 12, "delay": 0.3, "span": 0.5}
+        ],
+        "cannons": [],
+        "flags": [],
+        "labels": [
+          {"text": "CITY WALL", "x": 388, "y": 886, "color": "#f5b041", "delay": 0.22},
+          {"text": "DITCHES + YAMUNA", "x": 668, "y": 896, "color": "#66d1f5", "delay": 0.44}
+        ]
+      }
+    },
+    {
+      "id": "s4_parchment_tactic",
+      "layout": "parchment_chronicle",
+      "badge": "SECRET TACTIC",
+      "narration": "Phir khela masterstroke: <short pause> Araba cart-wall aur Tulughma ghera! Bailgaadiyon ke peeche topein, aur dono taraf se achanak hamla!",
+      "tts_style": "Intriguing, authoritative historian unveiling a legendary secret war doctrine",
+      "caption": "Do hathiyar: *ARABA* cart-wall aur *TULUGHMA* flanking pincer!",
+      "caption_sub": "THE WINNING WAR DOCTRINE",
+      "duration_hint": 6.8,
+      "sfx": [
+        {"name": "map_whoosh", "at": 0.02, "gain_db": -5.5},
+        {"name": "drum_hit", "at": 2.2, "gain_db": -4.0}
+      ],
+      "parchment": {
+        "year": "1526",
+        "seal_sub": "WAR CODEX",
+        "kicker": "SECRET BATTLE PLAN",
+        "heading": "Araba + Tulughma",
+        "points": [
+          {
+            "num": "I",
+            "title": "ARABA (Rumi Method)",
+            "desc": "700 wooden carts chained together with rawhide ropes — mobile shield wall."
+          },
+          {
+            "num": "II",
+            "title": "Ottoman Field Artillery",
+            "desc": "Bronze cannons & matchlocks fired through narrow gaps between the carts."
+          },
+          {
+            "num": "III",
+            "title": "TULUGHMA Encirclement",
+            "desc": "Fast mounted archers swung behind both enemy flanks to trap Lodi's rear."
+          }
+        ],
+        "footer": "Panipat • 21 April 1526"
+      }
+    },
+    {
+      "id": "s5_cannons_archival",
+      "layout": "archival_zoom",
+      "badge": "FIRST FIRE",
+      "narration": "Subah Lodi aage badha... <short pause> aur Babur ki topein garaj uthin! Bharat ne pehli baar aisi gunpowder barrage dekhi!",
+      "tts_style": "Intense, gripping, booming war documentary delivery with explosive energy",
+      "caption": "Subah ke dhundh mein *Ottoman cannons* ne !!pehli baar aag ugli!!",
+      "caption_sub": "USTAD ALI QULI'S ARTILLERY BARRAGE",
+      "duration_hint": 6.4,
+      "image": "assets/images/panipat_cannons.jpg",
+      "embers": 1.15,
+      "sfx": [
+        {"name": "clash", "at": 0.25, "gain_db": -2.5},
+        {"name": "drum_hit", "at": 2.7, "gain_db": -2.5},
+        {"name": "clash", "at": 4.4, "gain_db": -5.0}
+      ],
+      "flash_at": [0.25, 2.7],
+      "callout": {
+        "tag": "GUNPOWDER REVOLUTION",
+        "title": "Araba Cannon Wall"
+      },
+      "ken_burns": {
+        "from_scale": 1.05,
+        "to_scale": 1.22,
+        "from_x": -10,
+        "to_x": 18,
+        "from_y": 14,
+        "to_y": -32
+      }
+    },
+    {
+      "id": "s6_tulughma_map",
+      "layout": "tactical_map",
+      "badge": "TULUGHMA STRIKE",
+      "narration": "Tabhi Babur ki Tulughma cavalry bijli si ghoom kar peeche se toot padi. Ek lakh ki fauj apni hi bheed mein phans gayi!",
+      "tts_style": "Fast-paced, breathless tactical climax, crisp military excitement",
+      "caption": "*Tulughma pincer* ne peeche se !!1 lakh ki fauj ko band kar diya!!",
+      "caption_sub": "DOUBLE ENVELOPMENT AT PANIPAT",
+      "duration_hint": 6.8,
+      "sfx": [
+        {"name": "map_whoosh", "at": 0.05, "gain_db": -5.0},
+        {"name": "clash", "at": 2.1, "gain_db": -3.5},
+        {"name": "drum_hit", "at": 4.2, "gain_db": -3.0}
+      ],
+      "flash_at": [2.1],
+      "camera": {
+        "from": {"x": 540, "y": 890, "zoom": 1.38},
+        "to": {"x": 530, "y": 910, "zoom": 1.56}
+      },
+      "map_state": {
+        "positions": {"babur": [558, 725], "lodi": [558, 975]},
+        "barricade": {
+          "points": [[485, 848], [530, 842], [585, 842], [630, 848]]
+        },
+        "arrows": [
+          {"points": [[495, 760], [340, 825], [345, 1020], [492, 1028]], "color": "#f5b041", "width": 11, "delay": 0.05, "span": 0.56},
+          {"points": [[620, 760], [748, 840], [738, 1025], [625, 1028]], "color": "#f5b041", "width": 11, "delay": 0.12, "span": 0.56},
+          {"points": [[558, 858], [558, 912]], "color": "#e03e36", "width": 11, "delay": 0.25, "span": 0.35}
+        ],
+        "cannons": [
+          {"x": 512, "y": 856, "delay": 0.05},
+          {"x": 558, "y": 856, "delay": 0.15},
+          {"x": 604, "y": 856, "delay": 0.25}
+        ],
+        "zones": [
+          {"x": 558, "y": 975, "r": 76, "fill": "rgba(224,62,54,0.22)", "stroke": "#ff6b57", "delay": 0.35}
+        ],
+        "flags": [],
+        "labels": [
+          {"text": "TULUGHMA", "x": 330, "y": 925, "color": "#f5b041", "delay": 0.22},
+          {"text": "ENCIRCLED", "x": 598, "y": 1095, "color": "#ff6b57", "delay": 0.36}
+        ]
+      }
+    },
+    {
+      "id": "s7_elephants_panic",
+      "layout": "archival_zoom",
+      "badge": "COLLAPSE",
+      "narration": "Dhamakon aur teeron se dare haathi... <short pause> palat kar apni hi fauj ko kuchalne lage!",
+      "tts_style": "Dramatic, visceral war storyteller describing chaos and turning point",
+      "caption": "Dhamakon se dare *war elephants* apni hi fauj par !!toot pade!!",
+      "caption_sub": "TOTAL BREAKDOWN OF LODI'S CENTER",
+      "duration_hint": 5.5,
+      "image": "assets/images/panipat_elephants.jpg",
+      "embers": 1.3,
+      "sfx": [
+        {"name": "clash", "at": 0.18, "gain_db": -3.0},
+        {"name": "drum_hit", "at": 2.9, "gain_db": -3.0}
+      ],
+      "flash_at": [0.18],
+      "callout": {
+        "tag": "TURNING POINT",
+        "title": "Elephant Stampede"
+      },
+      "ken_burns": {
+        "from_scale": 1.18,
+        "to_scale": 1.03,
+        "from_x": 16,
+        "to_x": -12,
+        "from_y": -20,
+        "to_y": 10
+      }
+    },
+    {
+      "id": "s8_march_delhi",
+      "layout": "tactical_map",
+      "badge": "EMPIRE FALLS",
+      "narration": "Ibrahim Lodi maara gaya! Paanch ghante mein Babur ne Delhi aur Agra ka raasta khol diya.",
+      "tts_style": "Resonant, triumphal documentary pacing showing historic momentum",
+      "caption": "5 ghante mein *Delhi* ka darwaza khula — !!Mughal Empire!! ki shuruaat!",
+      "caption_sub": "ROAD TO DELHI & AGRA • 1526",
+      "duration_hint": 6.2,
+      "sfx": [
+        {"name": "capture", "at": 0.25, "gain_db": -4.0},
+        {"name": "map_whoosh", "at": 2.1, "gain_db": -6.0},
+        {"name": "capture", "at": 4.2, "gain_db": -4.5}
+      ],
+      "camera": {
+        "from": {"x": 525, "y": 900, "zoom": 1.38},
+        "to": {"x": 585, "y": 1180, "zoom": 1.24}
+      },
+      "map_state": {
+        "positions": {"lodi": [495, 845]},
+        "defeated": ["lodi"],
+        "moves": [
+          {"id": "babur", "points": [[545, 825], [595, 1020], [648, 1210]], "delay": 0.12, "span": 0.62}
+        ],
+        "arrows": [
+          {"points": [[505, 865], [555, 1040], [575, 1210]], "color": "#e03e36", "width": 12, "delay": 0.08, "span": 0.56},
+          {"points": [[590, 1265], [665, 1345], [738, 1425]], "color": "#f5b041", "width": 9, "delay": 0.48, "span": 0.42}
+        ],
+        "flags": [
+          {"x": 468, "y": 830, "color": "#e03e36", "delay": 0.04},
+          {"x": 565, "y": 1235, "color": "#e03e36", "delay": 0.54},
+          {"x": 755, "y": 1435, "color": "#f5b041", "delay": 0.72}
+        ],
+        "cannons": [],
+        "labels": [
+          {"text": "CAPTURED: DELHI", "x": 530, "y": 1325, "color": "#f5b041", "delay": 0.34}
+        ]
+      }
+    },
+    {
+      "id": "s9_outro",
+      "layout": "archival_zoom",
+      "badge": "LEGACY",
+      "narration": "Ek din ne Bharat ka itihas badal diya. <short pause> Next battle kaunsi? Comment karo!",
+      "tts_style": "Monumental, reflective, resonant deep closing narration with crisp call to action",
+      "caption": "*21 April 1526* — ek din jisne !!Bharat ka itihas badal diya!!",
+      "caption_sub": "COMMENT THE NEXT BATTLE • FOLLOW",
+      "duration_hint": 4.8,
+      "image": "assets/images/panipat_victory.jpg",
+      "embers": 0.85,
+      "sfx": [
+        {"name": "drum_hit", "at": 0.08, "gain_db": -3.5},
+        {"name": "capture", "at": 1.4, "gain_db": -5.5}
+      ],
+      "callout": {
+        "tag": "NEXT EPISODE?",
+        "title": "Khanwa 1527 • Haldighati"
+      },
+      "ken_burns": {
+        "from_scale": 1.02,
+        "to_scale": 1.14,
+        "from_x": 0,
+        "to_x": 0,
+        "from_y": 12,
+        "to_y": -18
+      }
+    }
+  ]
+}
